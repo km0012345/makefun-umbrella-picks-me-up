@@ -19,7 +19,13 @@ const excuse =
   "me up when it rains.";
 
 const line = excuse.split(/\s+/).join(" ").trim();
-if (line.length < 1 || line.length > 280 || line.includes("\n")) {
+// The gate is one English line: no links, no lists, no breaks.
+if (
+  line.length < 1 ||
+  line.length > 280 ||
+  line.includes("\n") ||
+  /https?:\/\//.test(line)
+) {
   throw new Error(
     `entry must be one line of 1-280 characters, ` +
       `got ${line.length} characters`,
